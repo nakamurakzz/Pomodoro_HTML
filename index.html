@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>🍅 25:00</title>
+    <style>
+        body {
+            font-family: system-ui;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background: #1a1a2e;
+            color: #eee
+        }
+
+        #time {
+            font-size: 6rem;
+            font-weight: 200;
+            font-variant-numeric: tabular-nums
+        }
+
+        button {
+            margin: 5px;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer
+        }
+
+        .work {
+            background: #e94560;
+            color: #fff
+        }
+
+        .break {
+            background: #0f3460;
+            color: #fff
+        }
+    </style>
+</head>
+
+<body>
+    <div id="time">25:00</div>
+    <div>
+        <button class="work" onclick="start(25)">Work 25m</button>
+        <button class="break" onclick="start(5)">Break 5m</button>
+        <button onclick="stop()">Stop</button>
+    </div>
+    <script>
+        let t, s = 0;
+        const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+        const upd = () => { document.getElementById('time').textContent = fmt(s); document.title = `🍅 ${fmt(s)}` };
+        const stop = () => { clearInterval(t); t = null };
+        const start = m => { stop(); s = m * 60; upd(); t = setInterval(() => { if (--s < 0) { stop(); new Notification('Pomodoro', { body: m === 25 ? 'Break time!' : 'Back to work!' }); return } upd() }, 1000) };
+        Notification.requestPermission();
+    </script>
+</body>
+
+</html>
